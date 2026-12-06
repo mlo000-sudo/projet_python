@@ -1,6 +1,5 @@
 
 import requests
-import pandas as pd
 
 cache = {}
 
@@ -22,12 +21,13 @@ def recuperer_infos_commune(code_postal):
         if reponse.status_code == 200:
             resultat = reponse.json()
             cache[code_postal] = resultat if resultat else None
-            return cache[code_postal]
-
-        return None
+        else:
+            cache[code_postal] = None
 
     except requests.exceptions.RequestException:
-        return None
+        cache[code_postal] = None
+
+    return cache[code_postal]
 
 
 def enrichir_commandes(donnees):
@@ -36,11 +36,13 @@ def enrichir_commandes(donnees):
     donnees["codeDepartement"] = None
     donnees["population"] = None
 
+    for index, ligne in donnees.iterrows():
+        code_postal = str(ligne["code_postal"]).strip()
+
+        resultat = recuperer_infos_commune(code_postal)
+
+        if resultat:
+            donnees.at[index, "codeDepartement"] = resultat[0]["codeDepartement"]
+            donnees.at[index, "population"] = resultat[0]["population"]
+
     return donnees
-
-
-if __name__ == "__main__":
-    print(recuperer_infos_commune("35000"))
-    print(recuperer_infos_commune("35000"))
-
-    print(cache)
