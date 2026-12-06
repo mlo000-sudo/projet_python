@@ -1,5 +1,6 @@
 
 import requests
+import pandas as pd
 
 cache = {}
 
@@ -27,6 +28,15 @@ def recuperer_infos_commune(code_postal):
 
     except requests.exceptions.RequestException:
         return None
+
+
+def enrichir_commandes(donnees):
+    donnees = donnees.copy()
+
+    donnees["codeDepartement"] = None
+    donnees["population"] = None
+
+    return donnees
 
 
 if __name__ == "__main__":
