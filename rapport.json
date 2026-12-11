@@ -4,183 +4,183 @@
   },
   "chiffre_affaires_par_departement": [
     {
-      "code_departement": "49",
+      "codeDepartement": "49",
       "chiffre_affaires": 2385.1,
       "nb_commandes": 14
     },
     {
-      "code_departement": "56",
+      "codeDepartement": "56",
       "chiffre_affaires": 2191.9,
       "nb_commandes": 14
     },
     {
-      "code_departement": "25",
+      "codeDepartement": "25",
       "chiffre_affaires": 2114.8,
       "nb_commandes": 11
     },
     {
-      "code_departement": "06",
+      "codeDepartement": "06",
       "chiffre_affaires": 1772.2,
       "nb_commandes": 8
     },
     {
-      "code_departement": "54",
+      "codeDepartement": "54",
       "chiffre_affaires": 1676.5,
       "nb_commandes": 7
     },
     {
-      "code_departement": "64",
+      "codeDepartement": "64",
       "chiffre_affaires": 1531.5,
       "nb_commandes": 11
     },
     {
-      "code_departement": "37",
+      "codeDepartement": "37",
       "chiffre_affaires": 1506.0,
       "nb_commandes": 9
     },
     {
-      "code_departement": "87",
+      "codeDepartement": "87",
       "chiffre_affaires": 1407.6,
       "nb_commandes": 10
     },
     {
-      "code_departement": "76",
-      "chiffre_affaires": 1358.8000000000002,
+      "codeDepartement": "76",
+      "chiffre_affaires": 1358.8,
       "nb_commandes": 14
     },
     {
-      "code_departement": "31",
+      "codeDepartement": "31",
       "chiffre_affaires": 1186.1,
       "nb_commandes": 7
     },
     {
-      "code_departement": "33",
+      "codeDepartement": "33",
       "chiffre_affaires": 1140.7,
       "nb_commandes": 7
     },
     {
-      "code_departement": "51",
+      "codeDepartement": "51",
       "chiffre_affaires": 1134.3,
       "nb_commandes": 7
     },
     {
-      "code_departement": "21",
+      "codeDepartement": "21",
       "chiffre_affaires": 1120.6,
       "nb_commandes": 8
     },
     {
-      "code_departement": "35",
+      "codeDepartement": "35",
       "chiffre_affaires": 1113.3,
       "nb_commandes": 6
     },
     {
-      "code_departement": "86",
+      "codeDepartement": "86",
       "chiffre_affaires": 1068.3,
       "nb_commandes": 8
     },
     {
-      "code_departement": "75",
+      "codeDepartement": "75",
       "chiffre_affaires": 1055.8,
       "nb_commandes": 8
     },
     {
-      "code_departement": "73",
+      "codeDepartement": "73",
       "chiffre_affaires": 925.4,
       "nb_commandes": 5
     },
     {
-      "code_departement": "34",
+      "codeDepartement": "34",
       "chiffre_affaires": 919.0,
       "nb_commandes": 7
     },
     {
-      "code_departement": "84",
-      "chiffre_affaires": 909.3000000000001,
+      "codeDepartement": "84",
+      "chiffre_affaires": 909.3,
       "nb_commandes": 7
     },
     {
-      "code_departement": "67",
+      "codeDepartement": "67",
       "chiffre_affaires": 875.0,
       "nb_commandes": 10
     },
     {
-      "code_departement": "74",
+      "codeDepartement": "74",
       "chiffre_affaires": 849.0,
       "nb_commandes": 11
     },
     {
-      "code_departement": "66",
+      "codeDepartement": "66",
       "chiffre_affaires": 848.1,
       "nb_commandes": 4
     },
     {
-      "code_departement": "44",
+      "codeDepartement": "44",
       "chiffre_affaires": 841.5,
       "nb_commandes": 8
     },
     {
-      "code_departement": "14",
+      "codeDepartement": "14",
       "chiffre_affaires": 839.4,
       "nb_commandes": 7
     },
     {
-      "code_departement": "17",
+      "codeDepartement": "17",
       "chiffre_affaires": 787.3,
       "nb_commandes": 6
     },
     {
-      "code_departement": "29",
+      "codeDepartement": "29",
       "chiffre_affaires": 773.1,
       "nb_commandes": 8
     },
     {
-      "code_departement": "13",
+      "codeDepartement": "13",
       "chiffre_affaires": 742.6,
       "nb_commandes": 7
     },
     {
-      "code_departement": "10",
+      "codeDepartement": "10",
       "chiffre_affaires": 668.4,
       "nb_commandes": 8
     },
     {
-      "code_departement": "80",
+      "codeDepartement": "80",
       "chiffre_affaires": 651.5,
       "nb_commandes": 6
     },
     {
-      "code_departement": "45",
+      "codeDepartement": "45",
       "chiffre_affaires": 546.1,
       "nb_commandes": 7
     },
     {
-      "code_departement": "69",
+      "codeDepartement": "69",
       "chiffre_affaires": 528.4,
       "nb_commandes": 5
     },
     {
-      "code_departement": "26",
+      "codeDepartement": "26",
       "chiffre_affaires": 516.5,
       "nb_commandes": 6
     },
     {
-      "code_departement": "68",
+      "codeDepartement": "68",
       "chiffre_affaires": 510.6,
       "nb_commandes": 4
     },
     {
-      "code_departement": "38",
+      "codeDepartement": "38",
       "chiffre_affaires": 427.5,
       "nb_commandes": 4
     },
     {
-      "code_departement": "59",
+      "codeDepartement": "59",
       "chiffre_affaires": 421.4,
       "nb_commandes": 8
     },
     {
-      "code_departement": "57",
-      "chiffre_affaires": 272.20000000000005,
+      "codeDepartement": "57",
+      "chiffre_affaires": 272.2,
       "nb_commandes": 3
     }
   ],
@@ -193,31 +193,31 @@
   "top5_villes": [
     {
       "ville": "Angers",
-      "code_departement": "49",
+      "codeDepartement": "49",
       "chiffre_affaires": 2385.1,
       "population": 159022
     },
     {
       "ville": "Besancon",
-      "code_departement": "25",
+      "codeDepartement": "25",
       "chiffre_affaires": 2114.8,
       "population": 118489
     },
     {
       "ville": "Nancy",
-      "code_departement": "54",
+      "codeDepartement": "54",
       "chiffre_affaires": 1676.5,
       "population": 103671
     },
     {
       "ville": "Tours",
-      "code_departement": "37",
+      "codeDepartement": "37",
       "chiffre_affaires": 1506.0,
       "population": 139259
     },
     {
       "ville": "Nice",
-      "code_departement": "06",
+      "codeDepartement": "06",
       "chiffre_affaires": 1502.5,
       "population": 357737
     }

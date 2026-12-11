@@ -1,4 +1,4 @@
-code_departement,chiffre_affaires,nb_commandes
+codeDepartement,chiffre_affaires,nb_commandes
 49,2385.1,14
 56,2191.9,14
 25,2114.8,11
@@ -7,7 +7,7 @@ code_departement,chiffre_affaires,nb_commandes
 64,1531.5,11
 37,1506.0,9
 87,1407.6,10
-76,1358.8000000000002,14
+76,1358.8,14
 31,1186.1,7
 33,1140.7,7
 51,1134.3,7
@@ -17,7 +17,7 @@ code_departement,chiffre_affaires,nb_commandes
 75,1055.8,8
 73,925.4,5
 34,919.0,7
-84,909.3000000000001,7
+84,909.3,7
 67,875.0,10
 74,849.0,11
 66,848.1,4
@@ -34,4 +34,4 @@ code_departement,chiffre_affaires,nb_commandes
 68,510.6,4
 38,427.5,4
 59,421.4,8
-57,272.20000000000005,3
+57,272.2,3

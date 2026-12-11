@@ -9,18 +9,20 @@ def chiffre_affaires_par_departement(df: pd.DataFrame) -> pd.DataFrame:
     """CA par département, trié décroissant, avec le nombre de commandes."""
     if df.empty:
         return pd.DataFrame(
-            columns=["code_departement", "chiffre_affaires", "nb_commandes"]
+            columns=["codeDepartement", "chiffre_affaires", "nb_commandes"]
         )
-    return (
-        df.groupby("code_departement", dropna=False)
+    result = (
+        df.groupby("codeDepartement", dropna=False)
         .agg(
-            chiffre_affaires=("total", "sum"),
+            chiffre_affaires=("montant", "sum"),
             nb_commandes=("reference", "nunique"),
         )
         .reset_index()
         .sort_values("chiffre_affaires", ascending=False)
         .reset_index(drop=True)
     )
+    result["chiffre_affaires"] = result["chiffre_affaires"].round(2)
+    return result
 
 
 def statistiques_panier(df: pd.DataFrame) -> dict:
@@ -32,13 +34,13 @@ def statistiques_panier(df: pd.DataFrame) -> dict:
             "nb_commandes_au_dessus_moyenne": 0,
             "nb_commandes_total": 0,
         }
-    totaux = df["total"].to_numpy(dtype=float)
-    moyenne = float(np.mean(totaux))
+    montants = df["montant"].to_numpy(dtype=float)
+    moyenne = float(np.mean(montants))
     return {
         "panier_moyen": round(moyenne, 2),
-        "ecart_type": round(float(np.std(totaux, ddof=0)), 2),
-        "nb_commandes_au_dessus_moyenne": int(np.sum(totaux > moyenne)),
-        "nb_commandes_total": int(totaux.size),
+        "ecart_type": round(float(np.std(montants, ddof=0)), 2),
+        "nb_commandes_au_dessus_moyenne": int(np.sum(montants > moyenne)),
+        "nb_commandes_total": int(montants.size),
     }
 
 
@@ -46,18 +48,20 @@ def top5_villes_ca(df: pd.DataFrame) -> pd.DataFrame:
     """5 villes au plus gros CA, avec population."""
     if df.empty:
         return pd.DataFrame(
-            columns=["ville", "code_departement", "chiffre_affaires", "population"]
+            columns=["ville", "codeDepartement", "chiffre_affaires", "population"]
         )
-    return (
-        df.groupby(["ville", "code_departement"], as_index=False)
+    result = (
+        df.groupby(["ville", "codeDepartement"], as_index=False)
         .agg(
-            chiffre_affaires=("total", "sum"),
+            chiffre_affaires=("montant", "sum"),
             population=("population", "max"),
         )
         .sort_values("chiffre_affaires", ascending=False)
         .head(5)
         .reset_index(drop=True)
     )
+    result["chiffre_affaires"] = result["chiffre_affaires"].round(2)
+    return result
 
 
 def correlation_ca_population(top5: pd.DataFrame) -> dict:

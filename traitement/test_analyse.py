@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from analyse import (
+from traitement.analyse import (
     statistiques_panier,
     top5_villes_ca,
     synthese_rejets,
@@ -14,15 +14,15 @@ def df_fixture():
     return pd.DataFrame({
         "reference": ["CMD-1", "CMD-2", "CMD-3", "CMD-4"],
         "ville": ["Paris", "Paris", "Lyon", "Nice"],
-        "code_departement": ["75", "75", "69", "06"],
-        "total": [100.0, 200.0, 50.0, 150.0],
+        "codeDepartement": ["75", "75", "69", "06"],
+        "montant": [100.0, 200.0, 50.0, 150.0],
         "population": [2_100_000, 2_100_000, 500_000, 350_000],
     })
 
 
 def test_ca_par_departement(df_fixture):
     r = chiffre_affaires_par_departement(df_fixture)
-    assert r.iloc[0]["code_departement"] == "75"
+    assert r.iloc[0]["codeDepartement"] == "75"
     assert r.iloc[0]["chiffre_affaires"] == 300.0
     assert r.iloc[0]["nb_commandes"] == 2
 

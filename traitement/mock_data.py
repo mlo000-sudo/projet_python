@@ -1,14 +1,17 @@
 """Partie 3 — version autonome.
 
-Charge et nettoie 1_commandes.csv, puis enrichit via l'API geo.api.gouv.fr.
+Charge et nettoie ../1_commandes.csv, puis enrichit via l'API geo.api.gouv.fr.
 Remplace temporairement lecture.py et enrichissement.py (parties 1 et 2).
 """
 import re
 import time
+from pathlib import Path
+
 import requests
 import pandas as pd
 
-CSV_PATH = "1_commandes.csv"
+# Le CSV est à la racine du projet, un niveau au-dessus de traitement/
+CSV_PATH = str(Path(__file__).resolve().parent.parent / "1_commandes.csv")
 
 REJETS = {
     "ligne_vide": 0,
@@ -23,12 +26,10 @@ NB_LIGNES_BRUTES = 0
 
 
 def get_nb_lignes_brutes() -> int:
-    """Accesseur : évite le bug d'import par valeur."""
     return NB_LIGNES_BRUTES
 
 
 def _to_float(x):
-    """Convertit en float, ou None si illisible."""
     if x is None:
         return None
     s = str(x).strip().replace(",", ".").replace(" ", "")
@@ -41,14 +42,12 @@ def _to_float(x):
 
 
 def _cp_valide(cp) -> bool:
-    """Un code postal français valide = exactement 5 chiffres."""
     if cp is None:
         return False
     return bool(re.fullmatch(r"\d{5}", str(cp).strip()))
 
 
 def charger_et_nettoyer(chemin_csv: str = CSV_PATH) -> pd.DataFrame:
-    """Lit, nettoie, calcule 'total', déduplique."""
     global NB_LIGNES_BRUTES
     for k in REJETS:
         REJETS[k] = 0
@@ -99,7 +98,7 @@ def charger_et_nettoyer(chemin_csv: str = CSV_PATH) -> pd.DataFrame:
             "quantite": int(qte),
             "prix_unitaire": float(prix),
             "date": str(row.get("date", "")).strip(),
-            "total": round(qte * prix, 2),
+            "montant": round(qte * prix, 2),
         })
 
     return pd.DataFrame(lignes_valides)
@@ -109,7 +108,6 @@ _API_CACHE: dict[str, tuple[str, int]] = {}
 
 
 def _api_lookup(code_postal: str, max_retries: int = 3) -> tuple[str, int]:
-    """Retourne (code_departement, population) pour un CP. Cache + retry."""
     if code_postal in _API_CACHE:
         return _API_CACHE[code_postal]
     url = "https://geo.api.gouv.fr/communes"
@@ -141,11 +139,10 @@ def _api_lookup(code_postal: str, max_retries: int = 3) -> tuple[str, int]:
 
 
 def enrichir(df: pd.DataFrame) -> pd.DataFrame:
-    """Ajoute code_departement + population (cache pour éviter les appels répétés)."""
     df = df.copy()
     cps = df["code_postal"].unique()
     print(f"  {len(cps)} codes postaux distincts à interroger...")
     enrichis = df["code_postal"].map(_api_lookup)
-    df["code_departement"] = enrichis.map(lambda t: t[0])
+    df["codeDepartement"] = enrichis.map(lambda t: t[0])
     df["population"] = enrichis.map(lambda t: t[1])
     return df

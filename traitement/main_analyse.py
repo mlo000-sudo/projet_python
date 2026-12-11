@@ -1,11 +1,13 @@
 """Point d'entrée Partie 3 — autonome."""
-from mock_data import (
+from pathlib import Path
+
+from traitement.mock_data import (
     charger_et_nettoyer,
     enrichir,
     REJETS,
     get_nb_lignes_brutes,
 )
-from analyse import (
+from traitement.analyse import (
     chiffre_affaires_par_departement,
     statistiques_panier,
     top5_villes_ca,
@@ -13,16 +15,19 @@ from analyse import (
     synthese_rejets,
     alerte_qualite,
 )
-from export import (
+from traitement.export import (
     exporter_rapport_csv,
     exporter_rapport_json,
     construire_rapport,
 )
 
+# Les rapports sont générés à la racine du projet
+RACINE = Path(__file__).resolve().parent.parent
+
 
 def main():
     print("Chargement + nettoyage...")
-    df = charger_et_nettoyer("1_commandes.csv")
+    df = charger_et_nettoyer()
     nb_brutes = get_nb_lignes_brutes()
     print(f"Commandes valides : {len(df)} / {nb_brutes} lignes brutes")
     print(f"Rejets par motif  : {REJETS}")
@@ -38,8 +43,8 @@ def main():
     alerte = alerte_qualite(synthese)
 
     rapport = construire_rapport(df, ca_dept, stats, top5, corr, synthese, alerte)
-    exporter_rapport_csv(ca_dept, "rapport.csv")
-    exporter_rapport_json(rapport, "rapport.json")
+    exporter_rapport_csv(ca_dept, str(RACINE / "rapport.csv"))
+    exporter_rapport_json(rapport, str(RACINE / "rapport.json"))
 
     print("\n=== CA par département ===")
     print(ca_dept.to_string(index=False))

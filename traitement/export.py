@@ -5,7 +5,6 @@ import pandas as pd
 
 
 def _json_safe(obj):
-    """Convertit les types NumPy/Pandas en types JSON natifs."""
     if isinstance(obj, dict):
         return {k: _json_safe(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
